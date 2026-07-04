@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Indian Currency Note Detector</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Skycap coding challenge</p>
+          <h1>Indian Currency Note Detector</h1>
+          <p>
+            Upload a photo of an Indian banknote and the app will estimate its
+            denomination using local browser-side image analysis. It can also
+            flag images that do not match the visual profile of a genuine note.
+          </p>
+        </div>
+
+        <div class="card upload-card">
+          <label class="upload-area" for="imageInput">
+            <input id="imageInput" type="file" accept="image/*" />
+            <span class="upload-title">Choose a note image</span>
+            <span class="upload-subtitle">PNG, JPG, or WEBP</span>
+          </label>
+
+          <div class="control-row">
+            <label for="sampleSelect">Or try a built-in example</label>
+            <select id="sampleSelect">
+              <option value="">Select a sample</option>
+              <option value="10">Rs. 10</option>
+              <option value="20">Rs. 20</option>
+              <option value="50">Rs. 50</option>
+              <option value="100">Rs. 100</option>
+              <option value="200">Rs. 200</option>
+              <option value="500">Rs. 500</option>
+              <option value="2000">Rs. 2000</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="results-grid">
+        <article class="card preview-card">
+          <h2>Preview</h2>
+          <canvas id="previewCanvas" width="480" height="320"></canvas>
+          <p id="previewHint">Your uploaded image will appear here.</p>
+        </article>
+
+        <article class="card analysis-card">
+          <h2>Analysis</h2>
+          <div id="resultBadge" class="result-badge pending">
+            Waiting for image
+          </div>
+          <ul class="stats-list">
+            <li>
+              <span>Estimated denomination</span>
+              <strong id="denomination">—</strong>
+            </li>
+            <li>
+              <span>Confidence</span>
+              <strong id="confidence">—</strong>
+            </li>
+            <li>
+              <span>Visual match</span>
+              <strong id="triggerText">—</strong>
+            </li>
+            <li>
+              <span>Image size</span>
+              <strong id="imageSize">—</strong>
+            </li>
+          </ul>
+          <p id="explanation" class="explanation">
+            Choose an image to begin the analysis.
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
